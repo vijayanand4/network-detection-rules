@@ -1,0 +1,11 @@
+﻿rule Suspicious_XFF_Header
+{
+    meta:
+        author = "Vijay Anand"
+        description = "Detects malformed or suspicious X-Forwarded-For headers"
+    strings:
+         = /\\d+\\.\\d+\\.\\d+\\.\\d+,\\s*\\d+\\.\\d+\\.\\d+\\.\\d+/
+         = /malformed-header/
+    condition:
+         or 
+}
